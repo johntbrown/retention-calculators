@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retention Calculators | John Brown</title>
+  <meta name="description" content="Calculate cohort retention, holdout lift, incremental revenue, renewal completion, dunning recovery, and discount economics.">
+  <meta property="og:title" content="Retention Calculators | John Brown">
+  <meta property="og:description" content="Calculate cohort retention, holdout lift, incremental revenue, renewal completion, dunning recovery, and discount economics.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav aria-label="Primary">
+    <a href="https://johntbrown.github.io/-lifecycle-marketing-playbook/">Lifecycle Marketing Playbook</a>
+    <a href="https://github.com/johntbrown/-lifecycle-marketing-playbook">GitHub</a>
+  </nav></header>
+  <main id="main" tabindex="-1">
+    <h1>Retention Calculators</h1>
+    <p>Default values use synthetic data. Compare groups over the same observation window and enter revenue in USD.</p>
+    <p><a href="#methodology">Methodology and limitations</a></p>
+
+      <form id="hold">
+      <fieldset>
+      <legend>Holdout test</legend>
+      <label>Treatment assigned<input required type="number" id="tn" value="1000" step="1" min="1"></label>
+      <label>Treatment buyers<input required type="number" id="tb" value="120" step="1" min="0"></label>
+      <label>Treatment net revenue (USD)<input required type="number" id="tr" value="9600" step=".01" ></label>
+      <label>Control assigned<input required type="number" id="cn" value="1000" step="1" min="1"></label>
+      <label>Control buyers<input required type="number" id="cb" value="100" step="1" min="0"></label>
+      <label>Control net revenue (USD)<input required type="number" id="cr" value="8000" step=".01" ></label>
+      <button type="submit">Calculate lift</button>
+      <output id="hresult" aria-live="polite"></output></fieldset></form>
+      <form id="rates">
+      <fieldset>
+      <legend>Renewal and dunning</legend>
+      <label>Renewals due<input required type="number" min="1" step="1" id="rn" value="100"></label>
+      <label>Renewals completed<input required type="number" min="0" step="1" id="rs" value="80"></label>
+      <label>Failed payments eligible<input required type="number" min="1" step="1" id="dn" value="50"></label>
+      <label>Payments recovered<input required type="number" min="0" step="1" id="ds" value="25"></label>
+      <button type="submit">Calculate rates</button>
+      <output id="rresult" aria-live="polite"></output></fieldset></form>
+    <form id="cohort">
+      <fieldset>
+        <legend>Cohort retention</legend>
+        <label>Customers eligible at the checkpoint<input required type="number" name="eligible" value="100" step="1" min="1"></label>
+        <label>Customers still active<input required type="number" name="retained" value="65" step="1" min="0"></label>
+        <button type="submit">Calculate</button>
+        <output aria-live="polite"></output>
+      </fieldset>
+    </form>
+    <form id="discount">
+      <fieldset>
+        <legend>Discount economics</legend>
+        <label>Baseline visitors<input required type="number" name="baselineVisitors" value="10000" step="1" min="1"></label>
+        <label>Baseline buyers<input required type="number" name="baselineBuyers" value="500" step="1" min="0"></label>
+        <label>Baseline contribution per buyer (USD)<input required type="number" name="baselineContribution" value="35" step="0.01"></label>
+        <label>Offer visitors<input required type="number" name="offerVisitors" value="10000" step="1" min="1"></label>
+        <label>Offer buyers<input required type="number" name="offerBuyers" value="700" step="1" min="0"></label>
+        <label>Offer contribution per buyer (USD)<input required type="number" name="offerContribution" value="24" step="0.01"></label>
+        <button type="submit">Calculate</button>
+        <output aria-live="polite"></output>
+      </fieldset>
+    </form>
+    <section id="methodology">
+      <h2>Methodology</h2>
+      <p><strong>Cohort retention</strong> divides customers still active by customers from the original cohort who have reached the checkpoint. Define active consistently and include inactive customers who reached the checkpoint in the denominator.</p>
+      <p><strong>Holdout lift</strong> subtracts the control buyer rate from treatment. Incremental buyers multiply that difference by treatment size. Incremental net revenue subtracts control net revenue scaled to treatment size from treatment net revenue.</p>
+      <p><strong>Renewal and dunning</strong> divide completions by eligible renewals and recovered payments by eligible failed payments. Count each eligible payment once across retries and use a fixed recovery window.</p>
+      <p><strong>Discount economics</strong> multiplies conversion rate by contribution per buyer to estimate contribution per visitor. The difference in contribution per visitor is scaled to offer traffic. Include discounts, refunds, and variable costs in contribution and use the same follow-up window for both groups.</p>
+      <p>All results are point estimates. Use randomized assignment for causal comparisons and estimate uncertainty separately.</p>
+    </section>
+    <script type="module" src="calculator.mjs"></script>
+  </main>
+  <footer>Maintained by <a href="https://johntbrown.org">John Brown</a>.</footer>
+</body>
+</html>
